@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Y2K Glow</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Press+Start+2P&family=Montserrat:wght@300;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:Montserrat,system-ui,Segoe UI,Arial; background:linear-gradient(135deg,#ffe6ff 0%,#e6f3ff 100%); color:#111; transition: background 1s ease-in-out;}
+
+.frame{max-width:1200px;margin:22px auto;padding:18px;border:6px double #ff00ff;background:linear-gradient(180deg,#ffffff 0%,#ffe6f9 100%);box-shadow:0 0 20px #ff99ff,0 10px 40px rgba(255,105,180,.4);transition:all .5s;}
+
+header{display:flex;align-items:center;gap:16px;background:linear-gradient(90deg,#ff66ff,#66ccff);padding:14px;border-radius:12px;box-shadow:0 0 20px #ff99ff,0 4px 10px rgba(255,182,193,.5);transition:all .5s;}
+
+.logo{font-family:'Press Start 2P',Orbitron,monospace;color:#fff;font-size:32px;text-shadow:0 0 8px #ff00ff,0 0 20px #66ccff}
+.slogan{font-size:12px;color:#fff;margin-top:4px;text-shadow:0 0 8px #ff99cc,0 0 12px #66ccff}
+
+nav{margin-left:auto;display:flex;gap:12px;align-items:center}
+nav a{padding:10px 14px;border-radius:8px;background:linear-gradient(90deg,#ff99ff,#aee6ff);border:2px solid #fff;text-decoration:none;color:#fff;font-weight:700;text-shadow:0 0 6px #ff00ff;box-shadow:0 0 8px #aee6ff,0 0 12px #ff99ff;transition:all .3s}
+nav a:hover{filter:brightness(1.3);transform:scale(1.05);text-shadow:0 0 10px #ff00ff,0 0 15px #66ccff;}
+
+.hero{display:flex;gap:18px;margin-top:20px;flex-wrap:wrap}
+.banner{flex:1;border-radius:16px;overflow:hidden;border:6px double #ff99ff;background:linear-gradient(90deg,#ffe6f2,#e6f7ff);box-shadow:0 0 12px #ff99ff;max-height:320px;transition:all .5s;}
+.banner img{width:100%;height:auto;max-height:320px;display:block;object-fit:cover;filter:contrast(1.2) saturate(1.3);transition:all .5s;}
+.banner:hover img{transform:scale(1.05);filter:brightness(1.3);}
+
+.side{width:320px;display:flex;flex-direction:column;gap:14px}
+.box{background:linear-gradient(180deg,#ffffff,#ffe6ff);border:4px double #aee6ff;padding:12px;border-radius:12px;box-shadow:0 0 12px #ff99ff,0 0 10px rgba(255,182,193,.5);transition:all .5s;}
+.box:hover{box-shadow:0 0 20px #ff00ff,0 0 15px #66ccff; transform:scale(1.02);}
+
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.thumb{background:#000;border:6px double #fff;border-radius:12px;overflow:hidden;box-shadow:0 0 12px #ffb3ff,0 0 8px #66ccff;cursor:pointer;transition:transform .3s, box-shadow .3s;}
+.thumb img{width:100%;height:220px;object-fit:cover;display:block;filter:brightness(1.2);transition:transform .4s, filter .4s;}
+.thumb:hover img{transform:scale(1.15);filter:brightness(1.4);}
+.thumb:hover{box-shadow:0 0 20px #ff00ff,0 0 15px #66ccff;}
+
+.video-strip{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.video{min-width:300px;border-radius:12px;border:6px double #aee6ff;overflow:hidden;background:#000;box-shadow:0 0 12px #66ccff,0 0 10px #ff99ff;position:relative;transition:all .3s}
+.video img{width:100%;height:170px;object-fit:cover;border-radius:12px;transition:all .4s;filter:brightness(1);}
+.video:hover img{transform:scale(1.05);filter:brightness(1.3);}
+.video .gradient-overlay{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(120deg,rgba(255,0,255,0.2),rgba(0,204,255,0.2));mix-blend-mode:overlay;animation:moveGradient 3s infinite alternate;}
+
+footer{margin-top:20px;padding:14px;text-align:center;font-size:14px;color:#333;background:linear-gradient(90deg,#ffccff,#ccf2ff);border-radius:12px;box-shadow:0 0 12px #ff99ff,0 0 10px rgba(255,105,180,.3);text-shadow:0 0 6px #ff00ff;}
+
+h3,h4{font-family:'Orbitron',monospace; text-shadow:0 0 8px #ff00ff,0 0 12px #66ccff;}
+
+@media (max-width:900px){.hero{flex-direction:column}.side{width:100%}.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+
+/* Neon lateral animado */
+.decor-left, .decor-right {
+  position: fixed;
+  top: 0;
+  width: 40px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(0deg, rgba(255,105,180,0.2), rgba(255,0,255,0.8), rgba(255,105,180,0.2));
+  background-size: 100% 200%;
+  animation: neonSlide 3s linear infinite;
+}
+
+.decor-left { left: 0; }
+.decor-right { right: 0; }
+
+@keyframes neonSlide {
+  0% {background-position:0% 0%;}
+  50% {background-position:0% 100%;}
+  100% {background-position:0% 0%;}
+}
+</style>
+</head>
+<body>
+<div class="frame">
+<header>
+  <div>
+    <div class="logo">Y2K Glow</div>
+    <div class="slogan">2000s 🎧ྀི♪⋆.✮</div>
+  </div>
+  <nav>
+    <a href="#editorial">editorial</a>
+    <a href="#videos">vídeos</a>
+    <a href="#galeria">galeria</a>
+    <a href="#quiz">quizes</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="banner" id="banner">
+    <img src="https://i.pinimg.com/736x/a3/ac/65/a3ac65a80f2ecc091d773f249e0009c9.jpg" alt="banner Y2K Glow">
+  </div>
+  <aside class="side">
+    <div class="box">
+      <h4>destaques</h4>
+      <ul style="list-style:disc;margin-left:18px">
+        <li>Editorial Y2K </li>
+        <li>Clipes Pop</li>
+        <li>As Maiores Tendências</li>
+      </ul>
+    </div>
+
+    <div class="box">
+      <h4>newsletter</h4>
+      <form id="form">
+        <input type="email" placeholder="seu email" required style="width:100%;padding:10px;border-radius:8px;border:2px double #ff99ff;margin-bottom:8px;background:#fff;color:#111;font-weight:700">
+        <button style="width:100%;padding:10px;border-radius:8px;background:linear-gradient(90deg,#ff99ff,#aee6ff);border:none;color:#fff;font-weight:700;text-shadow:0 0 6px #ff00ff;cursor:pointer">inscrever</button>
+      </form>
+    </div>
+  </aside>
+</section>
+
+<section id="editorial">
+  <h3>editoriais recentes</h3>
+  <div class="grid" id="galeria">
+    <div class="thumb"><img src="https://i.pinimg.com/736x/3a/71/62/3a7162b3541da5ea24aef200fb8443a8.jpg" alt="look 1"></div>
+    <div class="thumb"><img src="https://i.pinimg.com/736x/48/dd/d3/48ddd3fc0d7f893eec3f22d0e901c113.jpg" alt="look 2"></div>
+    <div class="thumb"><img src="https://i.pinimg.com/736x/8b/b1/d8/8bb1d8ab1d506aba9f7b70d9e44b0f3c.jpg" alt="look 3"></div>
+    <div class="thumb"><img src="https://i.pinimg.com/736x/52/16/0b/52160b9fe06a62eff491d28690627bdd.jpg" alt="look 4"></div>
+    <div class="thumb"><img src="https://i.pinimg.com/736x/81/5f/2c/815f2c95aeedab40c78714351fd0e9f7.jpg" alt="look 5"></div>
+    <div class="thumb"><img src="https://i.pinimg.com/736x/b6/ef/06/b6ef0666e56b6cefe659bcad2f4a6ab9.jpg" alt="look 6"></div>
+  </div>
+</section>
+
+<section style="margin-top:18px; display:flex; gap:16px; align-items:flex-start; flex-wrap:wrap">
+  <div style="flex:1; min-width:300px">
+    <h3>vídeos & clipes</h3>
+    <div class="video-strip" id="videos">
+      <div class="video">
+        <a href="https://youtu.be/TIy3n2b7V9k?si=6mXt0npNNtZC4lb0" target="_blank">
+          <img src="https://i.pinimg.com/736x/4d/5d/eb/4d5deb07708da4dc3c42dd859398fbf9.jpg" />
+        </a>
+        <div class="gradient-overlay"></div>
+      </div>
+      <div class="video">
+        <a href="https://youtu.be/C-u5WLJ9Yk4?si=LE28ZIn10G6Sjg2q" target="_blank">
+          <img src="https://i.pinimg.com/736x/53/1c/ab/531cab7d54296eb24abe1cbf79283947.jpg" />
+        </a>
+        <div class="gradient-overlay"></div>
+      </div>
+      <div class="video">
+        <a href="https://youtu.be/gZHjRQjbHrE?si=9geyhR6xlAxHc2F-" target="_blank">
+          <img src="https://i.pinimg.com/736x/d5/37/c0/d537c0d00d2e88bf22b39c56012d4b13.jpg" />
+        </a>
+        <div class="gradient-overlay"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Quiz Meninas Malvadas -->
+<section id="quiz" style="margin-top:18px;">
+  <h3>Quiz Y2K: Qual personagem de Meninas Malvadas você é?</h3>
+  <div class="quiz-box" style="background:linear-gradient(180deg,#ffe6ff,#e6f3ff);border:4px double #ff99ff;padding:16px;border-radius:12px;box-shadow:0 0 12px #ff99ff,0 0 10px #66ccff;max-width:500px;margin-top:12px;">
+    <p id="quiz-question" style="font-weight:700;margin-bottom:12px;">Qual estilo você mais se identifica?</p>
+    <div id="quiz-options" style="display:flex;flex-direction:column;gap:10px;"></div>
+    <p id="quiz-result" style="margin-top:12px;font-weight:700;"></p>
+  </div>
+</section>
+
+<footer>
+  Y2K Glow 2000s
+</footer>
+</div>
+
+<!-- Neon lateral animado -->
+<div class="decor-left"></div>
+<div class="decor-right"></div>
+
+<script>
+// Quiz Meninas Malvadas
+const quizData = [
+  { question:"Qual estilo você mais se identifica?", options:["Popular e poderosa","Sarcastica e esperta","Timida e observadora","Esportiva e divertida"], points:[0,1,2,3]},
+  { question:"Qual acessório Y2K não pode faltar?", options:["Óculos coloridos","Pulseiras de silicone","Bolsas mini","Tênis plataforma"], points:[0,1,2,3]},
+  { question:"Sua frase favorita:", options:["Eu sou linda e sei disso","Cuidado com o que você fala","Eu observo tudo","Diversão acima de tudo"], points:[0,1,2,3]}
+];
+
+const results = [
+  "Você é Regina George: linda, manipuladora e a rainha do grupo 💖",
+  "Você é Gretchen Wieners: sarcástica, divertida e sempre por dentro de tudo 😎",
+  "Você é Cady Heron: tímida, observadora, mas super esperta 🐍",
+  "Você é Karen Smith: boba, engraçada e adoravelmente inocente 💕"
+];
+
+let currentQuiz = 0;
+let score = 0;
+const questionEl = document.getElementById('quiz-question');
+const optionsEl = document.getElementById('quiz-options');
+const resultEl = document.getElementById('quiz-result');
+
+function loadQuiz(){
+  questionEl.textContent = quizData[currentQuiz].question;
+  optionsEl.innerHTML = '';
+  quizData[currentQuiz].options.forEach((opt,i)=>{
+    const btn=document.createElement('button');
+    btn.textContent=opt;
+    btn.className='quiz-btn';
+    btn.style.padding="10px"; btn.style.borderRadius="8px";
+    btn.style.border="2px double #ff99ff"; btn.style.background="linear-gradient(90deg,#ff99ff,#aee6ff)";
+    btn.style.color="#fff"; btn.style.fontWeight="700"; btn.style.cursor="pointer"; btn.style.transition="all .3s";
+    btn.onmouseover=()=>{btn.style.transform="scale(1.05)"; btn.style.boxShadow="0 0 12px #ff00ff";};
+    btn.onmouseout=()=>{btn.style.transform="scale(1)"; btn.style.boxShadow="none";};
+    btn.onclick=()=>{score+=quizData[currentQuiz].points[i]; nextQuiz();};
+    optionsEl.appendChild(btn);
+  });
+  resultEl.textContent='';
+}
+
+function nextQuiz(){
+  currentQuiz++;
+  if(currentQuiz<quizData.length) loadQuiz();
+  else showResult();
+}
+
+function showResult(){
+  let winner = Math.round(score/quizData.length);
+  if(winner>3) winner=3;
+  resultEl.textContent=results[winner];
+  questionEl.textContent="Quiz finalizado!";
+  optionsEl.innerHTML='';
+}
+
+loadQuiz();
+</script>
+</body>
+</html>
